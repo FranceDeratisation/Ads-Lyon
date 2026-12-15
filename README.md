@@ -1,7 +1,7 @@
 # Vidéos motion design SANIPURE — kit de production
 
 Branche réservée aux vidéos motion design des réseaux sociaux SANIPURE (Facebook + Instagram, format Reel).
-Décision de Matthieu, 15/12/2026 : **au moins 2 vidéos par semaine**, à la place des publicités, en plus des posts « Sur le terrain ».
+Décision de Matthieu, 15/12/2026 : **3 vidéos par semaine** (mardi, samedi, dimanche), publiées sur Facebook, Instagram et YouTube, en plus des retours terrain des lundis, mercredis et vendredis.
 La vidéo 001 (`videos/001-punaises-spray/`) est la **référence validée du style** : chaque nouvelle vidéo reprend exactement son design.
 
 ## Produire une vidéo
@@ -18,6 +18,11 @@ ffmpeg -y -f concat -safe 0 -i list.txt -c copy video.mp4
 python3 music_up.py <durée_totale> music.wav
 ffmpeg -y -i music.wav -af "highshelf=f=7000:g=-5,acompressor=threshold=-14dB:ratio=3:attack=10:release=120,loudnorm=I=-14:TP=-1.5" music_n.wav
 ffmpeg -y -i video.mp4 -i music_n.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -shortest -movflags +faststart Sanipure_Reel_NNN_sujet.mp4
+```
+Version pour l'import Meta Business Suite (moins de 3,8 Mo, sans perte visible) :
+```bash
+ffmpeg -y -i video.mp4 -c:v libx264 -preset slow -b:v 500k -pass 1 -an -f null /dev/null
+ffmpeg -y -i video.mp4 -i music_n.wav -map 0:v -map 1:a -c:v libx264 -preset slow -b:v 500k -pass 2 -pix_fmt yuv420p -c:a aac -b:a 128k -shortest -movflags +faststart Sanipure_Reel_NNN_sujet_mbs.mp4
 ```
 Le moteur dessine en Python/cairo (pas de génération d'image IA). Seules les fonctions de scène changent d'une vidéo à l'autre ; le fond, le logo, la typographie, les transitions et l'écran final restent identiques.
 
